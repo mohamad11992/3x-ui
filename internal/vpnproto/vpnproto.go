@@ -387,7 +387,7 @@ func Apply(proto string, id, port int, s *Settings) error {
 		if s.CertFile == "" || s.KeyFile == "" {
 			return fmt.Errorf("no certificate configured (set server address/cert or issue one for the domain)")
 		}
-		_ = os.MkdirAll("/var/lib/ocserv", 0755)
+		_ = os.MkdirAll("/var/lib/ocserv/run", 0755)
 		if err := writeFile("/etc/ocserv/ocserv.conf", OcservConf(id, port, s, now), 0644); err != nil {
 			return err
 		}
