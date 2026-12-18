@@ -8,8 +8,10 @@ import type { InboundSettings } from '@/schemas/protocols/inbound';
 import {
   AmneziawgClientSchema,
   HysteriaClientSchema,
+  Ikev2ClientSchema,
   MasqueClientSchema,
   MtprotoClientSchema,
+  OpenConnectClientSchema,
   ShadowsocksClientSchema,
   TrojanClientSchema,
   TuicClientSchema,
@@ -295,6 +297,10 @@ function clientSchemaForProtocol(protocol: string): z.ZodType | null {
       return TuicClientSchema;
     case 'masque':
       return MasqueClientSchema;
+    case 'ikev2':
+      return Ikev2ClientSchema;
+    case 'openconnect':
+      return OpenConnectClientSchema;
     default:
       return null;
   }
