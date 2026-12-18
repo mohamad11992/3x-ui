@@ -1935,6 +1935,7 @@ func (s *InboundService) AddInbound(inbound *model.Inbound) (*model.Inbound, boo
 	if mtprotoRoutesThroughXray(inbound) {
 		needRestart = true
 	}
+	syncVPNProto(inbound)
 
 	return inbound, needRestart, err
 }
@@ -2794,6 +2795,7 @@ func (s *InboundService) UpdateInbound(inbound *model.Inbound) (*model.Inbound, 
 			needRestart = true
 		}
 	}
+	syncVPNProto(inbound)
 	return inbound, needRestart, nil
 }
 

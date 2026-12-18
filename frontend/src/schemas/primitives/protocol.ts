@@ -15,6 +15,8 @@ export const ProtocolSchema = z.enum([
   'amneziawg',
   'tuic',
   'masque',
+  'ikev2',
+  'openconnect',
 ]);
 export type Protocol = z.infer<typeof ProtocolSchema>;
 
@@ -39,4 +41,6 @@ export const Protocols = Object.freeze({
   AMNEZIAWG: 'amneziawg',
   TUIC: 'tuic',
   MASQUE: 'masque',
+  IKEV2: 'ikev2',
+  OPENCONNECT: 'openconnect',
 });

@@ -78,6 +78,8 @@ import {
   MtprotoFields,
   ShadowsocksFields,
   TuicFields,
+  Ikev2Fields,
+  OpenConnectFields,
   TunFields,
   TunnelFields,
   VlessFields,
@@ -919,6 +921,8 @@ export default function InboundFormModal({
       )}
 
       {protocol === Protocols.TUIC && <TuicFields />}
+      {protocol === Protocols.IKEV2 && <Ikev2Fields />}
+      {protocol === Protocols.OPENCONNECT && <OpenConnectFields />}
 
       {protocol === Protocols.MASQUE && <MasqueSettingsFields />}
 
