@@ -808,6 +808,8 @@ func (s *ClientService) addInboundClient(inboundSvc *InboundService, data *model
 			inboundSvc.applyLocalAmneziaWG(oldInbound.Id)
 		} else if oldInbound.Protocol == model.TUIC {
 			inboundSvc.applyLocalTuic(oldInbound.Id)
+		} else if oldInbound.Protocol == model.IKEv2 || oldInbound.Protocol == model.OpenConnect {
+			inboundSvc.applyLocalVPNProto(oldInbound.Id)
 		} else {
 			cipher := ""
 			if oldInbound.Protocol == model.Shadowsocks {
@@ -1319,6 +1321,8 @@ func (s *ClientService) updateInboundClient(inboundSvc *InboundService, data *mo
 				inboundSvc.applyLocalAmneziaWG(oldInbound.Id)
 			} else if oldInbound.Protocol == model.TUIC {
 				inboundSvc.applyLocalTuic(oldInbound.Id)
+			} else if oldInbound.Protocol == model.IKEv2 || oldInbound.Protocol == model.OpenConnect {
+				inboundSvc.applyLocalVPNProto(oldInbound.Id)
 			} else {
 				// Skip no-op RemoveUser + AddUser when no Xray-visible field changed and
 				// the client was already enabled in both settings and client_traffics.
@@ -1565,6 +1569,8 @@ func (s *ClientService) delInboundClientByEmail(ctx context.Context, inboundSvc 
 				inboundSvc.applyLocalAmneziaWG(oldInbound.Id)
 			} else if oldInbound.Protocol == model.TUIC {
 				inboundSvc.applyLocalTuic(oldInbound.Id)
+			} else if oldInbound.Protocol == model.IKEv2 || oldInbound.Protocol == model.OpenConnect {
+				inboundSvc.applyLocalVPNProto(oldInbound.Id)
 			} else if needApiDel {
 				// Local inbound: a disabled client isn't in the running Xray, so only
 				// a live one (needApiDel) needs an API removal.

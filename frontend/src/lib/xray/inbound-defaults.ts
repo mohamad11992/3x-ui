@@ -422,9 +422,9 @@ export function createDefaultInboundSettings(protocol: string): AnyInboundSettin
     case 'masque':
       return createDefaultMasqueInboundSettings();
     case 'ikev2':
-      return { clients: [], serverName: '', certFile: '', keyFile: '', pool: '10.10.10.0/24', dns: '1.1.1.1, 8.8.8.8', eapMethod: 'eap-mschapv2', maxSessions: 2, mtu: 1400, mssClamp: 1360, ikeProposals: 'aes128gcm16-prfsha256-curve25519,chacha20poly1305-prfsha256-curve25519', espProposals: 'aes128gcm16,chacha20poly1305,aes256gcm16', fragmentation: true, mobike: true, forceUdp: true, dpdDelay: '30s', dpdAction: 'clear', ikeRekey: '4h', childRekey: '1h', sendCert: 'always', tunnelMode: 'full', localTs: '0.0.0.0/0' } as any;
+      return { clients: [{ email: 'neo' + RandomUtil.randomLowerAndNum(6), password: RandomUtil.randomLowerAndNum(14), limitIp: 0, totalGB: 0, expiryTime: 0, enable: true, tgId: 0, subId: RandomUtil.randomLowerAndNum(16), comment: '', reset: 0 }], serverName: '', certFile: '', keyFile: '', pool: '10.10.10.0/24', dns: '1.1.1.1, 8.8.8.8', eapMethod: 'eap-mschapv2', maxSessions: 2, mtu: 1400, mssClamp: 1360, ikeProposals: 'aes128gcm16-prfsha256-curve25519,chacha20poly1305-prfsha256-curve25519', espProposals: 'aes128gcm16,chacha20poly1305,aes256gcm16', fragmentation: true, mobike: true, forceUdp: true, dpdDelay: '30s', dpdAction: 'clear', ikeRekey: '4h', childRekey: '1h', sendCert: 'always', tunnelMode: 'full', localTs: '0.0.0.0/0' } as any;
     case 'openconnect':
-      return { clients: [], serverName: '', certFile: '', keyFile: '', pool: '192.168.60.0/24', dns: '1.1.1.1, 8.8.8.8', maxSessions: 1, mtu: 1400, udpEnabled: true, banner: '' } as any;
+      return { clients: [{ email: 'neo' + RandomUtil.randomLowerAndNum(6), password: RandomUtil.randomLowerAndNum(14), limitIp: 0, totalGB: 0, expiryTime: 0, enable: true, tgId: 0, subId: RandomUtil.randomLowerAndNum(16), comment: '', reset: 0 }], serverName: '', certFile: '', keyFile: '', pool: '192.168.60.0/24', dns: '1.1.1.1, 8.8.8.8', maxSessions: 1, mtu: 1400, udpEnabled: true, banner: '' } as any;
     default:
       return null;
   }

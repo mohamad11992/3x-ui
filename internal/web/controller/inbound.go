@@ -161,6 +161,7 @@ func (a *InboundController) initRouter(g *gin.RouterGroup) {
 	g.GET(inboundPeerExportRoute, a.exportInboundPeers)
 	g.GET("/:id/fallbacks", a.getFallbacks)
 	g.GET("/amneziawgKernelReadiness", a.getAmneziaWGKernelReadiness)
+	g.POST("/vpnproto/:proto/:action", a.vpnprotoAction)
 
 	g.POST("/add", a.addInbound)
 	g.POST("/del/:id", a.delInbound)
@@ -317,6 +318,13 @@ func (a *InboundController) getInboundCatalog(c *gin.Context) {
 			},
 		}
 	})
+}
+
+// vpnprotoAction drives the IKEv2/OpenConnect status bar:
+// status|reload|restart|start|stop for strongSwan/ocserv.
+func (a *InboundController) vpnprotoAction(c *gin.Context) {
+	info, err := service.VPNProtoAction(c.Param("proto"), c.Param("action"))
+	jsonObj(c, info, err)
 }
 
 // getAmneziaWGKernelReadiness reports whether this host can run an AmneziaWG

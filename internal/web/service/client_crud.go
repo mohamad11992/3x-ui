@@ -801,6 +801,8 @@ func (s *ClientService) createBatchedNonTunnel(inboundSvc *InboundService, clien
 				inboundSvc.applyLocalMtproto(wp.inbound.Id)
 			} else if wp.inbound.Protocol == model.TUIC {
 				inboundSvc.applyLocalTuic(wp.inbound.Id)
+			} else if wp.inbound.Protocol == model.IKEv2 || wp.inbound.Protocol == model.OpenConnect {
+				inboundSvc.applyLocalVPNProto(wp.inbound.Id)
 			} else if wp.client.Enable {
 				// Keep Replace=true so legacy Shadowsocks always pre-removes any stale live
 				// registration (e.g., an orphan pruned from settings without a core reload).
@@ -1991,6 +1993,8 @@ func (s *ClientService) updateBatchedNonTunnel(
 			inboundSvc.applyLocalMtproto(wp.inbound.Id)
 		} else if wp.inbound.Protocol == model.TUIC {
 			inboundSvc.applyLocalTuic(wp.inbound.Id)
+		} else if wp.inbound.Protocol == model.IKEv2 || wp.inbound.Protocol == model.OpenConnect {
+			inboundSvc.applyLocalVPNProto(wp.inbound.Id)
 		} else {
 			if wp.oldClient.Enable {
 				err1 := rt.RemoveUser(context.Background(), wp.inbound, existing.Email)
@@ -2595,6 +2599,8 @@ func (s *ClientService) attachBatchedNonTunnel(inboundSvc *InboundService, clien
 				inboundSvc.applyLocalMtproto(wp.inbound.Id)
 			} else if wp.inbound.Protocol == model.TUIC {
 				inboundSvc.applyLocalTuic(wp.inbound.Id)
+			} else if wp.inbound.Protocol == model.IKEv2 || wp.inbound.Protocol == model.OpenConnect {
+				inboundSvc.applyLocalVPNProto(wp.inbound.Id)
 			} else if wp.client.Enable && trafficEnabled {
 				op := runtime.UserAddOp{
 					User:    coreUserFromClient(&wp.client, wp.ssMethod),

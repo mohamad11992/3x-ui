@@ -1,6 +1,38 @@
-import { Alert, Button, Divider, Form, Input, InputNumber, Select, Space, Switch } from 'antd';
+import { useCallback, useEffect, useState } from 'react';
+import { Alert, Button, Divider, Input, InputNumber, Select, Space, Switch } from 'antd';
+import { HttpUtil } from '@/utils';
 import { useFormContext } from 'react-hook-form';
 import { FormField } from '@/components/form/rhf';
+
+
+type VpnStatus = { installed?: boolean; running?: boolean; version?: string; sessions?: number; traffic?: Record<string, number>; detail?: string };
+
+function VpnStatusBar({ proto, label }: { proto: string; label: string }) {
+  const [status, setStatus] = useState<VpnStatus | null>(null);
+  const [busy, setBusy] = useState('');
+  const act = useCallback(async (action: string) => {
+    setBusy(action);
+    try {
+      const msg: any = await HttpUtil.post(`/panel/api/inbounds/vpnproto/${proto}/${action}`);
+      if (msg?.obj) setStatus(msg.obj);
+    } finally { setBusy(''); }
+  }, [proto]);
+  useEffect(() => { void act('status'); }, [act]);
+  const traffic = status?.traffic ? Object.entries(status.traffic).map(([u, b]) => `${u}: ${(b / 1048576).toFixed(1)} MB`).join(' · ') : '';
+  const text = !status ? `${label}: …`
+    : !status.installed ? `${label}: not installed on server`
+    : `${label}: ${status.running ? 'running' : 'stopped'}${status.version ? ` (${status.version})` : ''} · sessions: ${status.sessions ?? 0}${traffic ? ` · ${traffic}` : ''}`;
+  return (
+    <Alert type={status?.running ? 'success' : 'warning'} showIcon message={text}
+      description={<Space wrap>
+        <Button size="small" loading={busy === 'reload'} onClick={() => act('reload')}>Reload config</Button>
+        <Button size="small" loading={busy === 'restart'} onClick={() => act('restart')}>Restart service</Button>
+        <Button size="small" loading={busy === 'start'} onClick={() => act('start')}>Start service</Button>
+        <Button size="small" loading={busy === 'stop'} onClick={() => act('stop')}>Stop service</Button>
+        <Button size="small" loading={busy === 'status'} onClick={() => act('status')}>Refresh</Button>
+      </Space>} />
+  );
+}
 
 // IKEv2 / OpenConnect Protocol tab — mirrors reference panel:
 // status bar, connection & addressing, crypto proposals, behavior.
@@ -11,8 +43,7 @@ export function Ikev2Fields() {
   );
   return (
     <>
-      <Alert type="success" showIcon message="strongSwan status: service managed by panel"
-        description={<Space><Button size="small">Reload strongSwan config</Button><Button size="small">Restart service</Button><Button size="small">Start service</Button><Button size="small">Stop service</Button><Button size="small">Refresh</Button></Space>} />
+      <VpnStatusBar proto="ikev2" label="strongSwan" />
       <Divider>Connection &amp; addressing</Divider>
       <F name="serverName" label="Server address (certificate ID)"><Input placeholder="panel.example.ir" /></F>
       <F name="pool" label="Client pool CIDR"><Input placeholder="10.10.10.0/24" /></F>
@@ -49,8 +80,7 @@ export function OpenConnectFields() {
   );
   return (
     <>
-      <Alert type="success" showIcon message="ocserv status: service managed by panel"
-        description={<Space><Button size="small">Reload ocserv config</Button><Button size="small">Restart service</Button><Button size="small">Start service</Button><Button size="small">Stop service</Button><Button size="small">Refresh</Button></Space>} />
+      <VpnStatusBar proto="openconnect" label="ocserv" />
       <Divider>Connection &amp; addressing</Divider>
       <F name="serverName" label="Server address (certificate ID)"><Input placeholder="panel.example.ir" /></F>
       <F name="pool" label="Client pool CIDR"><Input placeholder="192.168.60.0/24" /></F>

@@ -547,6 +547,8 @@ func (s *ClientService) bulkAttachBatchedNonTunnel(
 				inboundSvc.applyLocalMtproto(ap.inbound.Id)
 			} else if ap.inbound.Protocol == model.TUIC {
 				inboundSvc.applyLocalTuic(ap.inbound.Id)
+			} else if ap.inbound.Protocol == model.IKEv2 || ap.inbound.Protocol == model.OpenConnect {
+				inboundSvc.applyLocalVPNProto(ap.inbound.Id)
 			} else {
 				addOps := make([]runtime.UserAddOp, 0, len(ap.added))
 				for idx := range ap.added {
@@ -2241,6 +2243,8 @@ func (s *ClientService) bulkCreate(inboundSvc *InboundService, payloads []Client
 						inboundSvc.applyLocalAmneziaWG(wp.inbound.Id)
 					case model.TUIC:
 						inboundSvc.applyLocalTuic(wp.inbound.Id)
+					case model.IKEv2, model.OpenConnect:
+						inboundSvc.applyLocalVPNProto(wp.inbound.Id)
 					default:
 						batchOps := make([]runtime.UserAddOp, 0, len(wp.clients))
 						for idx := range wp.clients {
@@ -2981,6 +2985,8 @@ func (s *ClientService) bulkSetEnableBatchedLocal(
 				inboundSvc.applyLocalAmneziaWG(ep.inbound.Id)
 			case model.TUIC:
 				inboundSvc.applyLocalTuic(ep.inbound.Id)
+			case model.IKEv2, model.OpenConnect:
+				inboundSvc.applyLocalVPNProto(ep.inbound.Id)
 			default:
 				if enable {
 					ops := make([]runtime.UserAddOp, len(ep.changed))
@@ -3053,6 +3059,8 @@ func applyBulkSidecar(inboundSvc *InboundService, inboundId int, protocol model.
 		inboundSvc.applyLocalAmneziaWG(inboundId)
 	case model.TUIC:
 		inboundSvc.applyLocalTuic(inboundId)
+	case model.IKEv2, model.OpenConnect:
+		inboundSvc.applyLocalVPNProto(inboundId)
 	}
 }
 
